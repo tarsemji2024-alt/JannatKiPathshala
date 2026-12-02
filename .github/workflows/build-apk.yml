@@ -57,8 +57,8 @@ jobs:
           gradle = open("app/build.gradle.kts", "r", encoding="utf-8").read()
           vc_m = re.search(r'versionCode\s*=\s*(\d+)', gradle)
           vn_m = re.search(r'versionName\s*=\s*"([^"]+)"', gradle)
-          vc = int(vc_m.group(1)) if vc_m else 8
-          vn = vn_m.group(1) if vn_m else str(vc)
+          vc = int(vc_m.group(1)) if vc_m else 11
+          vn = vn_m.group(1) if vn_m else "1.1"
 
           vpath = "version.json"
           try:
@@ -70,7 +70,7 @@ jobs:
           data["versionName"] = vn
           data["apkUrl"] = "https://github.com/tarsemji2024-alt/JannatKiPathshala/releases/latest/download/JannatKiPathshala.apk"
           data["contentVersion"] = int(data.get("contentVersion", 1)) + 1
-          data["notes"] = f"नया अपडेट (v{vn}): प्रश्नोत्तरी में 400+ सवाल और जवाब (हिंदी, इंग्लिश व रैंडम गणित) जोड़े गए हैं!"
+          data["notes"] = f"अपडेट (v{vn}): गलत बोलने पर दोबारा बुलवाना, 4 बार में आवाज़ पैटर्न सीखना, सीखा डेटा कॉपी करना और कीस्टोर अपडेट जाँच।"
           if "force" not in data:
               data["force"] = False
           if "htmlUrl" not in data or not data["htmlUrl"]:
@@ -84,7 +84,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add version.json
-            git commit -m "Sync version.json for single release link"
+            git commit -m "Sync version.json for v1.1 release"
             git push origin HEAD:main
           fi
 
@@ -92,18 +92,36 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          OLD_TAGS=$(gh release list --limit 100 --json tagName -q '.[].tagName' || true)
+          OLD_TAGS=$(gh release list --limit 100 --json tagName -q '.[].tagName' 2>/dev/null || true)
           for tag in $OLD_TAGS; do
             echo "Deleting old release: $tag"
-            gh release delete "$tag" --yes || true
+            for try in 1 2 3; do
+              if gh release delete "$tag" --yes 2>/dev/null; then
+                break
+              fi
+              sleep 3
+            done
             git push origin --delete "refs/tags/$tag" >/dev/null 2>&1 || true
           done
           git tag -d latest >/dev/null 2>&1 || true
           git push origin --delete "refs/tags/latest" >/dev/null 2>&1 || true
 
           VC=$(grep -oE 'versionCode\s*=\s*[0-9]+' app/build.gradle.kts | grep -oE '[0-9]+' | head -n1)
-          VN=$(grep -oE 'versionName\s*=\s*"[^"]+"' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*//' | head -n1)
-          gh release create latest JannatKiPathshala.apk             --title "Jannat Ki Pathshala v${VN:-$VC} (code ${VC:-0})"             --notes "Latest release (v${VN:-$VC}, versionCode ${VC:-0}) • Commit: ${{ github.sha }}"             --latest
+          VN=$(grep -oE 'versionName\s*=\s*"[^"]+"' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/' | head -n1)
+
+          CREATED=0
+          for try in 1 2 3 4; do
+            if gh release create latest JannatKiPathshala.apk \
+              --title "Jannat Ki Pathshala v${VN:-$VC} (code ${VC:-0})" \
+              --notes "Latest release (v${VN:-$VC}, versionCode ${VC:-0}) • Commit: ${{ github.sha }}" \
+              --latest; then
+              CREATED=1
+              break
+            fi
+            echo "Release create retry $try..."
+            sleep 5
+          done
+          test "$CREATED" -eq 1
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
