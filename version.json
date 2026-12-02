@@ -4,6 +4,6 @@
   "apkUrl": "https://github.com/tarsemji2024-alt/JannatKiPathshala/releases/latest/download/JannatKiPathshala.apk",
   "notes": "अपडेट (v1.1): गलत बोलने पर दोबारा बुलवाना, 4 बार में आवाज़ पैटर्न सीखना, सीखा डेटा कॉपी करना और कीस्टोर अपडेट जाँच।",
   "force": false,
-  "contentVersion": 4,
+  "contentVersion": 5,
   "htmlUrl": "https://raw.githubusercontent.com/tarsemji2024-alt/JannatKiPathshala/refs/heads/main/app/src/main/assets/index.html"
 }
