@@ -1,0 +1,14 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+*:Zone.Identifier
+
+# Vosk models (~78 MB) are auto-downloaded by build_apk.sh
+app/src/main/assets/vosk-models/
+keystore.properties
+*.jks
