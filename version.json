@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "1.4",
+  "versionCode": 2,
+  "versionName": "2.0",
   "apkUrl": "https://github.com/tarsemji2024-alt/JannatKiPathshala/releases/latest/download/JannatKiPathshala.apk",
   "notes": "अपडेट (v1.4): हेडर फ़ोटो हरी किनारी के साथ, गलत बोलने पर शब्द दोबारा बुलवाना व 4 बार में सीखना, और प्रश्नोत्तरी में सही उत्तर दिखाकर व बोलकर आगे बढ़ना।",
   "force": false,
