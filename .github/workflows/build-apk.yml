@@ -3,6 +3,8 @@ on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +29,16 @@ jobs:
         with:
           name: JannatKiPathshala-Kotlin
           path: app/build/outputs/apk/release/app-release.apk
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(grep '^VERSION_CODE=' version.properties | cut -d= -f2 | tr -d '\r')
+          name=$(grep '^VERSION_NAME=' version.properties | cut -d= -f2 | tr -d '\r')
+          if gh release view "v$code" >/dev/null 2>&1; then
+            echo "v$code already released - VERSION_CODE badhayein"
+          else
+            cp app/build/outputs/apk/release/app-release.apk JannatKiPathshala.apk
+            gh release create "v$code" JannatKiPathshala.apk --title "Version $name" --notes "Version $name"
+          fi

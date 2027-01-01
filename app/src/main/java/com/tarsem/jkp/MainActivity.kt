@@ -29,6 +29,16 @@ class MainActivity : Activity() {
         tts = TextToSpeech(this) { }
         home()
         downloadModels()
+        Updater(this).apply { afterUpdate(); check() }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        val status = intent.getIntExtra(android.content.pm.PackageInstaller.EXTRA_STATUS, -99)
+        if (status == android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION)
+            intent.getParcelableExtra<android.content.Intent>(android.content.Intent.EXTRA_INTENT)?.let { startActivity(it) }
+        else if (status > 0) toast("इंस्टॉल नहीं हुआ: " + intent.getStringExtra(android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE))
     }
 
     private fun downloadModels() {
@@ -121,6 +131,54 @@ class MainActivity : Activity() {
         onHome = true
         val photo = assets.open("jannat.jpg").use { BitmapFactory.decodeStream(it) }
         box.addView(ImageView(this).apply { setImageBitmap(photo) }, LinearLayout.LayoutParams(-1, dp(180)))
+        button("कक्षा 1", "#E8590C") { klass(1) }
+        button("कक्षा 2", "#1971C2") { klass(2) }
+        button("कक्षा 3", "#2F9E44") { klass(3) }
+        button("कहानियाँ और अभ्यास", "#5F3DC4") { more() }
+        label("वर्जन ${BuildConfig.VERSION_NAME}", 14f)
+    }
+
+    private fun lines(file: String) = assets.open(file).bufferedReader().use { it.readText() }
+        .lines().filter { it.isNotBlank() }.map { it.split("#") }
+
+    private fun klass(n: Int) {
+        screen("कक्षा $n")
+        lines("lessons.txt").filter { it[0] == "$n" }.forEach { l ->
+            button(l[1]) { cards(l[1], l[2].split(";"), 0) }
+        }
+        if (n == 1) {
+            button("हिंदी गिनती", "#E8590C") { counting() }
+            button("English counting", "#1971C2") { cards("English counting", (1..100).map { "$it|${english(it)}" }, 0) }
+        }
+        if (n == 2) button("पहाड़े 100 तक", "#A61E4D") { tables() }
+        if (n == 3) lines("books.txt").groupBy { it[0] }.forEach { (book, pages) ->
+            button(book, "#5F3DC4") {
+                cards(book, pages.map { it[1] + "|" + it[2] }, 0)
+            }
+        }
+    }
+
+    private fun english(n: Int): String {
+        val one = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ")
+        val ten = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ")
+        return if (n == 100) "one hundred" else if (n < 20) one[n]
+        else ten[n / 10 - 2] + if (n % 10 > 0) " " + one[n % 10] else ""
+    }
+
+    private fun cards(title: String, items: List<String>, i: Int) {
+        screen(title)
+        val parts = items[i].split("|")
+        label("${i + 1} / ${items.size}", 16f)
+        label(parts[0], if (parts[0].length < 8) 80f else 34f)
+        if (parts.size > 1) label(parts[1], if (parts[1].length < 20) 34f else 21f)
+        button("🔊 Play") { speak(parts.joinToString(". ")) }
+        button("Next ➡️", "#1971C2") { cards(title, items, (i + 1) % items.size) }
+    }
+
+    private fun more() {
+        screen("कहानियाँ और अभ्यास")
+        val photo = assets.open("jannat.jpg").use { BitmapFactory.decodeStream(it) }
+        box.addView(ImageView(this).apply { setImageBitmap(photo) }, LinearLayout.LayoutParams(-1, dp(180)))
         val done = todayScore()
         label("⭐ कुल सितारे: ${prefs.getInt("stars", 0)}\nआज का लक्ष्य: ${minOf(done, goal)}/$goal" +
             if (done >= goal) "  🎉 पूरा" else "")
@@ -173,7 +231,7 @@ class MainActivity : Activity() {
 
     private fun tables() {
         screen("पहाड़े")
-        for (t in 2..20) button("$t का पहाड़ा", "#A61E4D") {
+        for (t in 2..100) button("$t का पहाड़ा", "#A61E4D") {
             val text = (1..10).joinToString("\n") { "$t × $it = ${t * it}" }
             screen("$t का पहाड़ा")
             label(text, 26f)
@@ -190,7 +248,7 @@ class MainActivity : Activity() {
             1 -> "${a + b} - $b = ?" to a
             else -> "$a × $b = ?" to a * b
         }
-        val options = (listOf(ans) + listOf(ans + 1, ans + 2, ans + 10)).shuffled()
+        val options = (listOf(ans) + listOf(-3, -2, -1, 1, 2, 3).shuffled().take(3).map { ans + it }).shuffled()
         ask("गणित अभ्यास", q, ans.toString(), options.map { it.toString() }, "hi", null) { maths() }
     }
 

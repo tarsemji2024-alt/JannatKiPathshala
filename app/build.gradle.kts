@@ -1,16 +1,21 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+val ver = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
 android {
+    buildFeatures { buildConfig = true }
     namespace = "com.tarsem.jkp"
     compileSdk = 34
     defaultConfig {
         applicationId = "com.tarsem.jannatkipathshala.kt"
         minSdk = 23
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.2"
+        versionCode = ver.getProperty("VERSION_CODE").toInt()
+        versionName = ver.getProperty("VERSION_NAME")
+        buildConfigField("String", "REPO", "\"${System.getenv("GITHUB_REPOSITORY") ?: "tarsemji2024-alt/JannatKiPathshala"}\"")
     }
     signingConfigs {
         create("release") {

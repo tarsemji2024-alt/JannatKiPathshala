@@ -1,0 +1,11 @@
+1#अनार (स्वर)#अ|अनार;आ|आम;इ|इमली;ई|ईख;उ|उल्लू;ऊ|ऊन;ऋ|ऋषि;ए|एड़ी;ऐ|ऐनक;ओ|ओखली;औ|औरत;अं|अंगूर;अः|प्रातः
+1#क ख ग#क|कबूतर;ख|खरगोश;ग|गमला;घ|घड़ी;ङ|ङ खाली;च|चम्मच;छ|छतरी;ज|जहाज़;झ|झंडा;ञ|ञ खाली;ट|टमाटर;ठ|ठठेरा;ड|डमरू;ढ|ढोलक;ण|बाण;त|तरबूज;थ|थरमस;द|दवात;ध|धनुष;न|नल;प|पतंग;फ|फल;ब|बकरी;भ|भालू;म|मछली;य|यज्ञ;र|रथ;ल|लट्टू;व|वन;श|शलगम;ष|षट्कोण;स|सेब;ह|हाथी;क्ष|क्षत्रिय;त्र|त्रिशूल;ज्ञ|ज्ञानी
+1#ABCD#A|Apple;B|Ball;C|Cat;D|Dog;E|Elephant;F|Fish;G|Goat;H|Hat;I|Ice;J|Jug;K|Kite;L|Lion;M|Mango;N|Nest;O|Orange;P|Parrot;Q|Queen;R|Rabbit;S|Sun;T|Tiger;U|Umbrella;V|Van;W|Watch;X|Xylophone;Y|Yak;Z|Zebra
+2#रंग (Colours)#लाल|Red;पीला|Yellow;नीला|Blue;हरा|Green;काला|Black;सफ़ेद|White;नारंगी|Orange;गुलाबी|Pink;बैंगनी|Purple;भूरा|Brown
+2#पक्षी (Birds)#तोता|Parrot;मोर|Peacock;कबूतर|Pigeon;कौआ|Crow;चिड़िया|Sparrow;उल्लू|Owl;बत्तख|Duck;मुर्गा|Cock;चील|Kite;कोयल|Cuckoo
+2#सब्ज़ियाँ (Vegetables)#आलू|Potato;टमाटर|Tomato;प्याज़|Onion;गाजर|Carrot;मूली|Radish;बैंगन|Brinjal;भिंडी|Lady finger;मटर|Pea;गोभी|Cauliflower;पालक|Spinach
+2#फल (Fruits)#सेब|Apple;आम|Mango;केला|Banana;संतरा|Orange;अंगूर|Grapes;अनार|Pomegranate;पपीता|Papaya;अमरूद|Guava;तरबूज|Watermelon;लीची|Litchi
+2#जानवर (Animals)#हाथी|Elephant;शेर|Lion;बाघ|Tiger;गाय|Cow;भैंस|Buffalo;कुत्ता|Dog;बिल्ली|Cat;घोड़ा|Horse;बकरी|Goat;बंदर|Monkey
+2#शरीर के अंग (Body parts)#सिर|Head;आँख|Eye;कान|Ear;नाक|Nose;मुँह|Mouth;दाँत|Teeth;हाथ|Hand;उंगली|Finger;पेट|Stomach;पैर|Leg
+2#दिन (Days)#सोमवार|Monday;मंगलवार|Tuesday;बुधवार|Wednesday;गुरुवार|Thursday;शुक्रवार|Friday;शनिवार|Saturday;रविवार|Sunday
+2#महीने (Months)#जनवरी|January;फ़रवरी|February;मार्च|March;अप्रैल|April;मई|May;जून|June;जुलाई|July;अगस्त|August;सितंबर|September;अक्तूबर|October;नवंबर|November;दिसंबर|December

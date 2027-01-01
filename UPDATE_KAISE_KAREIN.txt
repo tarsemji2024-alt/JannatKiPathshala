@@ -1,0 +1,4 @@
+1. GitHub par PUBLIC repo mein ye saari files (.github folder samet) main branch par daalein.
+2. Settings > Secrets > Actions: JKP_KEYSTORE_BASE64, JKP_KEYSTORE_PASSWORD, JKP_KEY_ALIAS, JKP_KEY_PASSWORD (pehle wali key hi rakhein).
+3. Naya update: version.properties mein VERSION_CODE 1 badhayein (3 -> 4), VERSION_NAME badlein, push karein.
+4. Actions APK banakar Release nikalega; phone ki app use pakad legi.
