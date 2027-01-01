@@ -191,12 +191,12 @@ public class MainActivity extends Activity {
                         + JSONObject.quote(notes) + ","
                         + force + ")");
             }
-            }
 
             @Override
             public void onDownloadComplete(String filePath, String versionName) {
                 js("window.__onUpdateDownloaded&&window.__onUpdateDownloaded("
                         + JSONObject.quote(filePath) + "," + JSONObject.quote(versionName) + ")");
+            }
         });
         updateManager.cleanupOldApk();
 
@@ -841,6 +841,7 @@ public class MainActivity extends Activity {
             if (updateManager != null) {
                 runOnUiThread(() -> updateManager.startPendingUpdateFromBanner());
             }
+        }
 
         @JavascriptInterface
         public void downloadUpdate() {
@@ -854,7 +855,6 @@ public class MainActivity extends Activity {
             if (updateManager != null) {
                 runOnUiThread(() -> updateManager.uninstallOldAndInstallNew());
             }
-        }
         }
 
         @JavascriptInterface
